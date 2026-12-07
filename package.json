@@ -1,0 +1,24 @@
+{
+  "name": "commandcode-usage",
+  "version": "1.0.0",
+  "description": "OpenChamber extension: Command Code plan usage (5-hour, weekly, monthly credits), read from the key OpenCode already stores.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": { "openchamber": ">=2.7.0" },
+    "id": "commandcode-usage",
+    "name": "Command Code",
+    "icon": "terminal-box",
+    "contributes": {
+      "panel": { "id": "commandcode-usage", "name": "Command Code", "icon": "terminal-box" },
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "provides": ["quota"]
+      },
+      "quota": { "providers": ["commandcode"] }
+    }
+  }
+}
